@@ -1,9 +1,12 @@
 {
   "id": "cut-in-5e",
   "title": "Cut-In Flash (D&D 5e)",
-  "description": "คัตอินเต็มจอเมื่อติดคริติคอล ร่ายเวทระดับสูง หรือใช้ท่าประจำตัว มี 5 สไตล์ ผู้เล่นตั้งรูป กรอบ ซูม และสีของตัวเองได้",
+  "description": "Full-screen cut-ins for crits, high-level spells and signature moves.",
   "version": "0.1.0",
-  "authors": [{ "name": "Your Name" }],
+  "url": "https://github.com/thrrmpadihariy-cyber/Patihan",
+  "manifest": "https://github.com/thrrmpadihariy-cyber/Patihan/releases/latest/download/module.json",
+  "download": "https://github.com/thrrmpadihariy-cyber/Patihan/releases/download/v0.1.0/cut-in-5e.zip",
+  "authors": [{ "name": "Patihan" }],
   "compatibility": { "minimum": "13", "verified": "14" },
   "relationships": {
     "systems": [
@@ -16,9 +19,5 @@
   "languages": [
     { "lang": "en", "name": "English", "path": "lang/en.json" },
     { "lang": "th", "name": "ไทย", "path": "lang/th.json" }
-    
   ]
-  "url": "https://github.com/USERNAME/cut-in-5e",
-"manifest": "https://github.com/USERNAME/cut-in-5e/releases/latest/download/module.json",
-"download": "https://github.com/USERNAME/cut-in-5e/releases/download/v0.1.0/cut-in-5e.zip"
 }
