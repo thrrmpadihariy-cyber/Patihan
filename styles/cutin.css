@@ -85,7 +85,7 @@
 
 /* ---------- ข้อความ ---------- */
 .cutin-overlay .ci-text {
-  color: #fff;
+  color: var(--ci-text, #fff);
   text-transform: uppercase;
   max-width: 62vw;
   animation: ci-text-in .45s cubic-bezier(.2, .9, .2, 1) .3s both;
@@ -288,3 +288,45 @@
 }
 .cut-in-config .ci-sig-list { display: grid; gap: 2px; max-height: 180px; overflow-y: auto; }
 .cut-in-config .ci-sig-list label { display: flex; align-items: center; gap: .4rem; }
+
+/* ----- แท็บในหน้าตั้งค่า ----- */
+.cut-in-config [hidden] { display: none !important; }
+.cut-in-config .ci-tabs { display: flex; gap: 2px; margin-bottom: .4rem; border-bottom: 1px solid var(--color-border-light-tertiary, #888); }
+.cut-in-config .ci-tabs button {
+  flex: 1; margin: 0; border-radius: 4px 4px 0 0; border-bottom: 0;
+  background: transparent; opacity: .65; box-shadow: none;
+}
+.cut-in-config .ci-tabs button.active { opacity: 1; background: color-mix(in srgb, currentColor 14%, transparent); font-weight: 700; }
+.cut-in-config .ci-tab { display: flex; flex-direction: column; gap: .5rem; }
+.cut-in-config .ci-palette { gap: 6px; flex-wrap: wrap; }
+.cut-in-config .ci-swatch {
+  width: 24px; height: 24px; min-height: 0; padding: 0; flex: none;
+  border-radius: 50%; border: 2px solid rgb(255 255 255 / .6); box-shadow: 0 0 0 1px #000;
+}
+.cut-in-config .ci-swatch:hover { transform: scale(1.15); }
+.cut-in-config .ci-test { flex: none; width: 2rem; padding: 0; }
+.cut-in-config .form-footer { flex-wrap: wrap; }
+
+/* ----- ท่าประจำตัวรายท่า ----- */
+.cut-in-config .ci-moves { display: grid; gap: 4px; max-height: 320px; overflow-y: auto; padding-right: 4px; }
+.cut-in-config .ci-move { border: 1px solid var(--color-border-light-tertiary, #8884); border-radius: 4px; padding: 3px 6px; }
+.cut-in-config .ci-move-head { display: flex; align-items: center; gap: .4rem; cursor: pointer; }
+.cut-in-config .ci-move-head img { width: 24px; height: 24px; border: 0; border-radius: 3px; object-fit: cover; }
+.cut-in-config .ci-move-fields { display: none; margin-top: .3rem; padding-top: .3rem; border-top: 1px dashed #8886; }
+.cut-in-config .ci-move:has(input[data-sig]:checked) { border-color: var(--color-warm-2, #c9593f); }
+.cut-in-config .ci-move:has(input[data-sig]:checked) .ci-move-fields { display: grid; gap: .25rem; }
+
+/* ----- หน้าจัดการรวม ----- */
+.cut-in-manager .ci-manager { padding: .25rem; }
+.cut-in-manager table { width: 100%; border-collapse: collapse; }
+.cut-in-manager th { text-align: left; font-size: .85em; opacity: .7; padding: 2px 6px; }
+.cut-in-manager td { padding: 4px 6px; vertical-align: middle; border-top: 1px solid #8883; }
+.cut-in-manager .ci-who { display: flex; align-items: center; gap: .5rem; }
+.cut-in-manager .ci-who img { width: 36px; height: 36px; border: 0; border-radius: 50%; object-fit: cover; }
+.cut-in-manager .ci-dot { display: inline-block; width: 16px; height: 16px; margin-right: 4px; border-radius: 50%; border: 1px solid #000; }
+.cut-in-manager .ci-media { white-space: nowrap; }
+.cut-in-manager .ci-media i { margin-right: 6px; }
+.cut-in-manager .ci-media .ci-dim { opacity: .25; }
+.cut-in-manager tr.ci-off { opacity: .5; }
+.cut-in-manager .ci-actions { white-space: nowrap; text-align: right; }
+.cut-in-manager .ci-actions button { width: 2rem; height: 2rem; padding: 0; margin: 0 1px; }

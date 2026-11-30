@@ -1,6 +1,7 @@
-import { MODULE_ID, PRIORITY, getConfig, T } from "./common.js";
+import { MODULE_ID, PRIORITY, KICKER, findMove, getConfig, resolveLook, T } from "./common.js";
 import { play, stop, shouldPlay } from "./cutin.js";
 import { CutInConfig } from "./config-app.js";
+import { CutInManager } from "./manager-app.js";
 
 const SOCKET = `module.${MODULE_ID}`;
 const setting = (key) => game.settings.get(MODULE_ID, key);
@@ -25,21 +26,36 @@ Hooks.once("init", () => {
   reg("minSpellLevel", { scope: "world", type: Number, default: 3, range: { min: 1, max: 9, step: 1 } });
   reg("includeNPC", { scope: "world", type: Boolean, default: true });
   reg("cooldown", { scope: "world", type: Number, default: 4, range: { min: 0, max: 20, step: 1 } });
-  reg("duration", { scope: "world", type: Number, default: 3, range: { min: 1.5, max: 6, step: 0.5 } });
-  reg("sound", { scope: "world", type: String, default: "", filePicker: "audio" });
+  reg("duration", { scope: "world", type: Number, default: 3, range: { min: 1.5, max: 8, step: 0.5 } });
+  // เสียงตั้งต้นของทั้งโลก (ตัวละครแต่ละคนตั้งทับได้ในหน้าตั้งค่าตัวละคร)
+  reg("soundCrit", { scope: "world", type: String, default: "", filePicker: "audio" });
+  reg("soundSpell", { scope: "world", type: String, default: "", filePicker: "audio" });
+  reg("soundSignature", { scope: "world", type: String, default: "", filePicker: "audio" });
+  reg("fadeSound", { scope: "world", type: Boolean, default: true });
   reg("volume", { scope: "client", type: Number, default: 0.8, range: { min: 0, max: 1, step: 0.05 } });
   reg("mute", { scope: "client", type: Boolean, default: false });
   reg("debug", { scope: "client", type: Boolean, default: false });
+
+  game.settings.registerMenu(MODULE_ID, "manager", {
+    name: "CUTIN.Manager.MenuName",
+    label: "CUTIN.Manager.MenuLabel",
+    hint: "CUTIN.Manager.MenuHint",
+    icon: "fa-solid fa-bolt",
+    type: CutInManager,
+    restricted: false
+  });
 
   game.modules.get(MODULE_ID).api = {
     play,
     stop,
     getConfig,
     openConfig: (actor) => CutInConfig.open(actor),
+    openManager: () => new CutInManager().render({ force: true }),
     /** เล่นบนทุกเครื่องที่ออนไลน์ (ใช้จากมาโคร) */
     playForAll: (options = {}) => {
       game.socket.emit(SOCKET, {
         actorUuid: options.actor?.uuid,
+        kind: options.kind,
         kicker: options.kicker,
         title: options.title,
         style: options.style
@@ -52,7 +68,7 @@ Hooks.once("init", () => {
 Hooks.once("ready", () => {
   game.socket.on(SOCKET, async (data) => {
     const actor = data.actorUuid ? await fromUuid(data.actorUuid) : null;
-    play({ actor, kicker: data.kicker, title: data.title, style: data.style });
+    play({ actor, kind: data.kind, kicker: data.kicker, title: data.title, style: data.style });
   });
 });
 
@@ -117,7 +133,17 @@ async function onMessage(message) {
       /* ไม่มี Dice So Nice ก็ข้าม */
     }
   }
-  play({ actor, config: cfg, kicker: hit.kicker, title: hit.title });
+
+  const look = resolveLook(cfg, hit.kind, hit.itemId);
+  play({
+    actor,
+    config: cfg,
+    kind: hit.kind,
+    kicker: T(KICKER[hit.kind]),
+    title: look.title || hit.title,
+    img: look.img,
+    sound: look.sound
+  });
 }
 
 function detect(message, actor, cfg) {
@@ -126,17 +152,17 @@ function detect(message, actor, cfg) {
 
   // 1) คริติคอลจากการทอยโจมตี
   if (setting("onCrit") && dnd.roll?.type === "attack" && message.rolls?.some(isCritical)) {
-    return { priority: PRIORITY.crit, kicker: T("Kicker.Crit"), title: item?.name ?? actor.name, waitDice: true };
+    return { kind: "crit", priority: PRIORITY.crit, title: item?.name ?? actor.name, itemId: item?.id, waitDice: true };
   }
 
   // 2) ใช้ไอเทม/เวท (การ์ดแบบ usage)
   const isUsage = dnd.messageType === "usage" || (!!dnd.item && !dnd.roll);
   if (isUsage && item) {
-    if (setting("onSignature") && cfg.signature.includes(item.id)) {
-      return { priority: PRIORITY.signature, kicker: T("Kicker.Signature"), title: item.name };
+    if (setting("onSignature") && findMove(cfg, item.id)) {
+      return { kind: "signature", priority: PRIORITY.signature, title: item.name, itemId: item.id };
     }
     if (setting("onSpell") && item.type === "spell" && (item.system?.level ?? 0) >= setting("minSpellLevel")) {
-      return { priority: PRIORITY.spell, kicker: T("Kicker.Spell"), title: item.name };
+      return { kind: "spell", priority: PRIORITY.spell, title: item.name, itemId: item.id };
     }
   }
   return null;

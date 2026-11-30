@@ -4,19 +4,32 @@
       "Title": "Cut-In Settings",
       "Open": "Cut-In",
       "Enabled": "Enable cut-in for this character",
-      "Portrait": "Portrait art",
-      "PortraitHint": "Full-body art works best. Transparent PNG/WebP recommended. Leave empty to use the actor image.",
+      "Portrait": "Default image",
+      "PortraitHint": "Full-body art works best. Transparent PNG/WebP recommended. Empty = the actor image.",
       "Style": "Style",
       "Color": "Accent color",
+      "Color2": "Text color",
+      "Palette": "Quick colors",
       "Zoom": "Zoom",
       "OffsetX": "Horizontal position (%)",
       "OffsetY": "Vertical position (%)",
-      "Signature": "Signature moves",
-      "SignatureHint": "Using a checked item plays the cut-in.",
+      "ImagesHint": "Give each kind of cut-in its own art. Leave a slot empty to use the default image. Zoom and position are shared.",
+      "SoundHint": "Sound or music played with the cut-in. Empty = the world default from Module Settings.",
+      "Volume": "Volume for this character",
+      "MovesHint": "Tick the items that count as signature moves. Each one can have its own title, image and sound.",
+      "MoveTitle": "Custom title",
+      "MoveImage": "Image",
+      "MoveSound": "Sound",
       "NoItems": "This character has no spells, weapons or features yet.",
-      "Preview": "Preview",
+      "Test": "Play sound",
       "Save": "Save",
       "Saved": "Cut-in settings saved."
+    },
+    "Tabs": {
+      "look": "Look",
+      "images": "Images",
+      "sound": "Sound",
+      "moves": "Moves"
     },
     "Style": {
       "slash": "Slash",
@@ -25,24 +38,46 @@
       "ring": "Ring",
       "glitch": "Glitch"
     },
+    "Kind": {
+      "crit": "Critical hit",
+      "spell": "High-level spell",
+      "signature": "Signature move"
+    },
     "Kicker": {
       "Crit": "Critical hit",
       "Signature": "Signature move",
-      "Spell": "High-level spell",
-      "Preview": "Preview"
+      "Spell": "High-level spell"
+    },
+    "Manager": {
+      "Title": "Cut-In Manager",
+      "MenuName": "Cut-In Manager",
+      "MenuLabel": "Open manager",
+      "MenuHint": "See every character's cut-in at a glance: style, colors, images, sounds. You only see characters you own.",
+      "Hint": "Characters you can edit. NPCs appear once you give them a cut-in from their sheet.",
+      "Empty": "No characters yet.",
+      "Character": "Character",
+      "Style": "Style",
+      "Colors": "Colors",
+      "Media": "Image / Sound / Moves",
+      "Toggle": "Turn on or off",
+      "Play": "Play preview",
+      "Edit": "Edit"
     },
     "Settings": {
       "enabled": { "name": "Enable cut-ins", "hint": "Master switch for the whole world." },
       "onCrit": { "name": "Play on critical hits", "hint": "Triggers on attack rolls that crit." },
-      "onSignature": { "name": "Play on signature moves", "hint": "Triggers when an item checked in a character's Cut-In settings is used." },
+      "onSignature": { "name": "Play on signature moves", "hint": "Triggers when an item ticked in a character's Moves tab is used." },
       "onSpell": { "name": "Play on high-level spells", "hint": "Triggers when a spell at or above the minimum level is cast." },
       "minSpellLevel": { "name": "Minimum spell level", "hint": "Spells below this level do not trigger a cut-in." },
       "includeNPC": { "name": "Include NPCs", "hint": "Also play cut-ins for NPC actors (uses the actor image unless configured)." },
       "cooldown": { "name": "Cooldown (seconds)", "hint": "Prevents the same character from repeating the cut-in too quickly. A more important event still plays." },
       "duration": { "name": "Duration (seconds)", "hint": "How long the cut-in stays on screen." },
-      "sound": { "name": "Sound effect", "hint": "Optional audio file played with every cut-in." },
-      "volume": { "name": "Sound volume", "hint": "Your own volume for the cut-in sound." },
-      "mute": { "name": "Hide cut-ins on my screen", "hint": "Only affects you." },
+      "soundCrit": { "name": "Default sound: critical hit", "hint": "Used when a character has no sound of their own for this kind of cut-in." },
+      "soundSpell": { "name": "Default sound: high-level spell", "hint": "Used when a character has no sound of their own for this kind of cut-in." },
+      "soundSignature": { "name": "Default sound: signature move", "hint": "Used when a character has no sound of their own for this kind of cut-in." },
+      "fadeSound": { "name": "Fade out sound when the cut-in ends", "hint": "Keeps long music from running past the cut-in. Turn off to let sounds play to the end." },
+      "volume": { "name": "Cut-in volume", "hint": "Your own volume for cut-in sounds." },
+      "mute": { "name": "Hide cut-ins on my screen", "hint": "Only affects you. Also silences their sounds." },
       "debug": { "name": "Debug logging", "hint": "Print chat message flags to the console, useful if a trigger does not fire." }
     }
   }

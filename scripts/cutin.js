@@ -1,8 +1,10 @@
 import { MODULE_ID, STYLES, getConfig } from "./common.js";
 
-let current = null;
+let current = null; // { node, timer, sound }
+let testing = null; // เสียงที่กำลังทดสอบในหน้าตั้งค่า
 const lastPlayed = new Map(); // actorId -> { time, priority }
 
+const WORLD_SOUND = { crit: "soundCrit", spell: "soundSpell", signature: "soundSignature" };
 const rand = (a, b) => a + Math.random() * (b - a);
 
 function el(tag, cls, text) {
@@ -12,10 +14,46 @@ function el(tag, cls, text) {
   return node;
 }
 
+/** เสียงตั้งต้นของทั้งโลกตามชนิดเหตุการณ์ */
+export function worldSound(kind) {
+  const key = WORLD_SOUND[kind];
+  return key ? game.settings.get(MODULE_ID, key) : "";
+}
+
+async function startSound(src, gain = 1) {
+  if (!src) return null;
+  const clamped = Math.min(1, Math.max(0, gain));
+  const volume = clamped * game.settings.get(MODULE_ID, "volume") * game.settings.get("core", "globalInterfaceVolume");
+  try {
+    return (await foundry.audio.AudioHelper.play({ src, volume, loop: false, autoplay: true }, false)) ?? null;
+  } catch (err) {
+    console.warn(`${MODULE_ID} | sound failed`, err);
+    return null;
+  }
+}
+
+function fadeStop(sound) {
+  const done = () => {
+    try { sound.stop?.(); } catch (err) { /* ignore */ }
+  };
+  try {
+    Promise.resolve(sound.fade?.(0, { duration: 400 })).then(done, done);
+  } catch (err) {
+    done();
+  }
+}
+
+/** ทดสอบเสียงจากหน้าตั้งค่า (เล่นทีละเสียง) */
+export async function testSound(src, gain = 1) {
+  if (testing) fadeStop(testing);
+  testing = src ? await startSound(src, gain) : null;
+}
+
 export function stop() {
   if (!current) return;
   clearTimeout(current.timer);
   current.node.remove();
+  if (current.sound && game.settings.get(MODULE_ID, "fadeSound")) fadeStop(current.sound);
   current = null;
 }
 
@@ -29,39 +67,32 @@ export function shouldPlay(actor, priority) {
   return true;
 }
 
-function playSound() {
-  const src = game.settings.get(MODULE_ID, "sound");
-  if (!src) return;
-  const volume = game.settings.get(MODULE_ID, "volume") * game.settings.get("core", "globalInterfaceVolume");
-  try {
-    foundry.audio.AudioHelper.play({ src, volume, loop: false, autoplay: true }, false);
-  } catch (err) {
-    console.warn(`${MODULE_ID} | sound failed`, err);
-  }
-}
-
 /**
  * เล่นคัตอินบนเครื่องนี้
  * @param {object} opts
  * @param {Actor} [opts.actor]
  * @param {object} [opts.config]   ค่าตั้งแทนของตัวละคร (ใช้ตอน Preview)
+ * @param {string} [opts.kind]     crit | spell | signature (ใช้เลือกเสียงตั้งต้นของโลก)
  * @param {string} [opts.kicker]   ข้อความเล็กด้านบน
  * @param {string} [opts.title]    ข้อความใหญ่
  * @param {string} [opts.style]    บังคับสไตล์
+ * @param {string} [opts.img]      บังคับรูป
+ * @param {string} [opts.sound]    บังคับไฟล์เสียง
  */
-export function play({ actor, config, kicker = "", title = "", style } = {}) {
+export function play({ actor, config, kind, kicker = "", title = "", style, img, sound } = {}) {
   if (game.settings.get(MODULE_ID, "mute")) return;
 
   const cfg = config ?? getConfig(actor);
   const wanted = style ?? cfg.style;
   const styleName = STYLES.includes(wanted) ? wanted : "slash";
-  const img = cfg.img || actor?.img || "icons/svg/mystery-man.svg";
+  const image = img || cfg.img || actor?.img || "icons/svg/mystery-man.svg";
   const duration = game.settings.get(MODULE_ID, "duration");
 
   stop();
 
   const node = el("div", `cutin-overlay cutin-${styleName}`);
   node.style.setProperty("--ci-color", cfg.color);
+  node.style.setProperty("--ci-text", cfg.color2 || "#ffffff");
   node.style.setProperty("--ci-zoom", cfg.zoom);
   node.style.setProperty("--ci-x", `${cfg.x}%`);
   node.style.setProperty("--ci-y", `${cfg.y}%`);
@@ -84,10 +115,10 @@ export function play({ actor, config, kicker = "", title = "", style } = {}) {
 
   const portrait = el("div", "ci-portrait");
   for (const cls of ["ci-img", "ci-img ci-ghost ci-ghost-r", "ci-img ci-ghost ci-ghost-b"]) {
-    const image = el("img", cls);
-    image.src = img;
-    image.alt = "";
-    portrait.append(image);
+    const image_ = el("img", cls);
+    image_.src = image;
+    image_.alt = "";
+    portrait.append(image_);
   }
   stage.append(portrait);
 
@@ -98,6 +129,14 @@ export function play({ actor, config, kicker = "", title = "", style } = {}) {
   node.append(el("div", "ci-dim"), stage);
   document.body.append(node);
 
-  current = { node, timer: setTimeout(stop, duration * 1000 + 100) };
-  playSound();
+  current = { node, sound: null, timer: setTimeout(stop, duration * 1000 + 100) };
+
+  const src = sound || worldSound(kind);
+  if (src) {
+    startSound(src, cfg.volume ?? 1).then((s) => {
+      if (!s) return;
+      if (current?.node === node) current.sound = s;
+      else if (game.settings.get(MODULE_ID, "fadeSound")) fadeStop(s);
+    });
+  }
 }

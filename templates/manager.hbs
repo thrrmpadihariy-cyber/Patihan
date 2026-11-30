@@ -1,0 +1,40 @@
+<div class="ci-manager">
+  <p class="hint">{{localize "CUTIN.Manager.Hint"}}</p>
+  {{#if rows.length}}
+  <table>
+    <thead>
+      <tr>
+        <th>{{localize "CUTIN.Manager.Character"}}</th>
+        <th>{{localize "CUTIN.Manager.Style"}}</th>
+        <th>{{localize "CUTIN.Manager.Colors"}}</th>
+        <th>{{localize "CUTIN.Manager.Media"}}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each rows}}
+      <tr class="{{#unless enabled}}ci-off{{/unless}}">
+        <td class="ci-who"><img src="{{img}}" alt=""><span>{{name}}</span></td>
+        <td>{{styleLabel}}</td>
+        <td>
+          <span class="ci-dot" style="background: {{color}};"></span>
+          <span class="ci-dot" style="background: {{color2}};"></span>
+        </td>
+        <td class="ci-media">
+          <i class="fa-solid fa-image {{#unless hasImages}}ci-dim{{/unless}}"></i>
+          <i class="fa-solid fa-music {{#unless hasSound}}ci-dim{{/unless}}"></i>
+          <span>{{moveCount}} <i class="fa-solid fa-star"></i></span>
+        </td>
+        <td class="ci-actions">
+          <button type="button" data-action="toggle" data-id="{{id}}" data-tooltip="{{localize "CUTIN.Manager.Toggle"}}"><i class="fa-solid {{#if enabled}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></button>
+          <button type="button" data-action="play" data-id="{{id}}" data-tooltip="{{localize "CUTIN.Manager.Play"}}"><i class="fa-solid fa-play"></i></button>
+          <button type="button" data-action="edit" data-id="{{id}}" data-tooltip="{{localize "CUTIN.Manager.Edit"}}"><i class="fa-solid fa-pen-to-square"></i></button>
+        </td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{else}}
+  <p class="hint">{{localize "CUTIN.Manager.Empty"}}</p>
+  {{/if}}
+</div>
