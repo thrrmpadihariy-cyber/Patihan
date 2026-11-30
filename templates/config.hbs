@@ -1,0 +1,64 @@
+<div class="ci-config">
+  <div class="ci-preview" style="--ci-color: {{cfg.color}}; --ci-zoom: {{cfg.zoom}}; --ci-x: {{cfg.x}}%; --ci-y: {{cfg.y}}%;">
+    <img src="{{previewImg}}" alt="">
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "CUTIN.Config.Enabled"}}</label>
+    <div class="form-fields"><input type="checkbox" name="enabled" {{checked cfg.enabled}}></div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "CUTIN.Config.Portrait"}}</label>
+    <div class="form-fields"><file-picker name="img" type="image" value="{{cfg.img}}"></file-picker></div>
+    <p class="hint">{{localize "CUTIN.Config.PortraitHint"}}</p>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "CUTIN.Config.Style"}}</label>
+    <div class="form-fields">
+      <select name="style">
+        {{#each styles}}
+        <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+        {{/each}}
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "CUTIN.Config.Color"}}</label>
+    <div class="form-fields"><color-picker name="color" value="{{cfg.color}}"></color-picker></div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "CUTIN.Config.Zoom"}}</label>
+    <div class="form-fields"><range-picker name="zoom" value="{{cfg.zoom}}" min="0.5" max="3" step="0.05"></range-picker></div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "CUTIN.Config.OffsetX"}}</label>
+    <div class="form-fields"><range-picker name="x" value="{{cfg.x}}" min="-100" max="100" step="1"></range-picker></div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "CUTIN.Config.OffsetY"}}</label>
+    <div class="form-fields"><range-picker name="y" value="{{cfg.y}}" min="-100" max="100" step="1"></range-picker></div>
+  </div>
+
+  <fieldset class="ci-signature">
+    <legend>{{localize "CUTIN.Config.Signature"}}</legend>
+    <p class="hint">{{localize "CUTIN.Config.SignatureHint"}}</p>
+    <div class="ci-sig-list">
+      {{#each items}}
+      <label><input type="checkbox" data-sig="{{id}}" {{checked checked}}> {{name}}</label>
+      {{else}}
+      <p class="hint">{{localize "CUTIN.Config.NoItems"}}</p>
+      {{/each}}
+    </div>
+  </fieldset>
+</div>
+
+<footer class="form-footer">
+  <button type="button" data-action="preview"><i class="fa-solid fa-play"></i> {{localize "CUTIN.Config.Preview"}}</button>
+  <button type="submit"><i class="fa-solid fa-floppy-disk"></i> {{localize "CUTIN.Config.Save"}}</button>
+</footer>

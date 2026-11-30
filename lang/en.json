@@ -1,0 +1,49 @@
+{
+  "CUTIN": {
+    "Config": {
+      "Title": "Cut-In Settings",
+      "Open": "Cut-In",
+      "Enabled": "Enable cut-in for this character",
+      "Portrait": "Portrait art",
+      "PortraitHint": "Full-body art works best. Transparent PNG/WebP recommended. Leave empty to use the actor image.",
+      "Style": "Style",
+      "Color": "Accent color",
+      "Zoom": "Zoom",
+      "OffsetX": "Horizontal position (%)",
+      "OffsetY": "Vertical position (%)",
+      "Signature": "Signature moves",
+      "SignatureHint": "Using a checked item plays the cut-in.",
+      "NoItems": "This character has no spells, weapons or features yet.",
+      "Preview": "Preview",
+      "Save": "Save",
+      "Saved": "Cut-in settings saved."
+    },
+    "Style": {
+      "slash": "Slash",
+      "burst": "Burst",
+      "banner": "Banner",
+      "ring": "Ring",
+      "glitch": "Glitch"
+    },
+    "Kicker": {
+      "Crit": "Critical hit",
+      "Signature": "Signature move",
+      "Spell": "High-level spell",
+      "Preview": "Preview"
+    },
+    "Settings": {
+      "enabled": { "name": "Enable cut-ins", "hint": "Master switch for the whole world." },
+      "onCrit": { "name": "Play on critical hits", "hint": "Triggers on attack rolls that crit." },
+      "onSignature": { "name": "Play on signature moves", "hint": "Triggers when an item checked in a character's Cut-In settings is used." },
+      "onSpell": { "name": "Play on high-level spells", "hint": "Triggers when a spell at or above the minimum level is cast." },
+      "minSpellLevel": { "name": "Minimum spell level", "hint": "Spells below this level do not trigger a cut-in." },
+      "includeNPC": { "name": "Include NPCs", "hint": "Also play cut-ins for NPC actors (uses the actor image unless configured)." },
+      "cooldown": { "name": "Cooldown (seconds)", "hint": "Prevents the same character from repeating the cut-in too quickly. A more important event still plays." },
+      "duration": { "name": "Duration (seconds)", "hint": "How long the cut-in stays on screen." },
+      "sound": { "name": "Sound effect", "hint": "Optional audio file played with every cut-in." },
+      "volume": { "name": "Sound volume", "hint": "Your own volume for the cut-in sound." },
+      "mute": { "name": "Hide cut-ins on my screen", "hint": "Only affects you." },
+      "debug": { "name": "Debug logging", "hint": "Print chat message flags to the console, useful if a trigger does not fire." }
+    }
+  }
+}
